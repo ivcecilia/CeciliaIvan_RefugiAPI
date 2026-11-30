@@ -37,6 +37,7 @@ builder.Services.AddControllers().AddJsonOptions(o =>
 });
 
 builder.Services.AddScoped<AnimalService>();   // un per servei (bloc 2)
+builder.Services.AddScoped<AdoptantService>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 var app = builder.Build();
