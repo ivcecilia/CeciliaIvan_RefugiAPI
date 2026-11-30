@@ -49,7 +49,6 @@ using (var scope = app.Services.CreateScope())
     context.Database.EnsureCreated();     // si la BD ja existeix, no la toca
 }
 
-
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
