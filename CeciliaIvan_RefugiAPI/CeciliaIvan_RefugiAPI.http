@@ -1,0 +1,6 @@
+@CeciliaIvan_RefugiAPI_HostAddress = http://localhost:5081
+
+GET {{CeciliaIvan_RefugiAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
