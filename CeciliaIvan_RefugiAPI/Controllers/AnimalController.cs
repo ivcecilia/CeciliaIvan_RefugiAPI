@@ -14,10 +14,27 @@ public class AnimalController : ControllerBase
         _animalService = animalService;
     }
  
+    [HttpGet("")]
+    public async Task<IActionResult> GetTots()
+    {
+        return await _animalService.GetTots();
+    }
     [HttpGet("{id}")]                                   // GET /api/professors/3
     public async Task<IActionResult> GetAnimal(int id)
     {
         return await _animalService.GetAnimal(id);
+    }
+    
+    [HttpGet("especie")]
+    public async Task<IActionResult> GetDisponibles(string text)
+    {
+        return await _animalService.GetDisponibles(text);
+    }
+    
+    [HttpGet("codi")]
+    public async Task<IActionResult> CercaPerXip(string text)
+    {
+        return await _animalService.CercaPerXip(text);
     }
 
 }

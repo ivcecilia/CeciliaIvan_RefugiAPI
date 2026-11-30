@@ -23,40 +23,42 @@ public class AnimalService
         return new OkObjectResult(p);  // 200 + JSON
     }
 
-
-    public List<Animal> GetTots()
+    public async Task<IActionResult> GetTots()
     {
         List<Animal> llista = _context.Animals
             .OrderBy(a => a.AnimalID)
             .ToList();
-        return llista;
+        return new OkObjectResult(llista);
     }
     //Ej1.2
-    public List<Animal> GetDisponibles(Especie especie)
+    public async Task<IActionResult> GetDisponibles(string especie)
     {
+        if (!Enum.TryParse(especie, true, out Especie e))
+        {
+            return new NotFoundObjectResult($"L'espècie {especie} no existeix");     // 400
+        }
+        
         List<Animal> llista = _context.Animals
-            .Where(a => a.Especie == especie && !a.EstaAdoptat)
+            .Where(a => a.Especie == e && !a.EstaAdoptat)
             .OrderBy(a => a.DataEntrada)
             .ToList();
-        return llista;
+        return new OkObjectResult(llista);
     }
 
-    public Animal? CercaPerXip(string codiXip)
+    public async Task<IActionResult> CercaPerXip(string codiXip)
     {
 
         if (codiXip.Length != 15 || !codiXip.All(char.IsDigit)||string.IsNullOrEmpty(codiXip))
         {
-            Console.WriteLine($"El codi {codiXip} no és vàlid: han de ser 15 dígits");
-            return null;
+            return new BadRequestObjectResult($"El codi {codiXip} no és vàlid: han de ser 15 dígits");
         }
 
         Animal? animal = _context.Animals.FirstOrDefault(a => a.Xip.Codi == codiXip);
         if (animal == null)
         {
-            Console.WriteLine($"No hi ha cap animal amb el xip {codiXip}");
-            return null;
+            return new NotFoundObjectResult($"No hi ha cap animal amb el xip {codiXip}");
         }
-        return animal;
+        return new OkObjectResult(animal);
     }
     //Ej1.3
     public List<Animal> CercaPerNom(string text)
