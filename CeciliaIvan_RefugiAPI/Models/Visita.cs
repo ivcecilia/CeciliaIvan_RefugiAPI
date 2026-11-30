@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
-namespace CeciliaIvan_RefugiAnimals.Models;
+namespace CeciliaIvan_RefugiAPI.Models;
 
 public class Visita
 {
@@ -11,7 +12,7 @@ public class Visita
     public Motiu Motiu{ get; set; }
     [Required]
     public int Cost { get; set; }
-    [Required]
+    [Required, JsonIgnore]
     public virtual Animal AnimalVisitat { get; set; }
     
     public Visita()

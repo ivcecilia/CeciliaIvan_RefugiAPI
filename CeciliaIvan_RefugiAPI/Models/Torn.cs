@@ -1,4 +1,4 @@
-﻿namespace CeciliaIvan_RefugiAnimals.Models;
+﻿namespace CeciliaIvan_RefugiAPI.Models;
 
 public enum Torn
 {

@@ -1,11 +1,11 @@
-﻿using CeciliaIvan_RefugiAnimals.Models;
+﻿using CeciliaIvan_RefugiAPI.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace CeciliaIvan_RefugiAnimals.Data;
+namespace CeciliaIvan_RefugiAPI.Data;
 
 public class RefugiContext : DbContext
 {
-    public RefugiContext(){}
+    public RefugiContext(DbContextOptions<RefugiContext> options) :base(options){}
     
     public DbSet<Animal> Animals { get; set; }
     public DbSet<Xip> Xips { get; set; }

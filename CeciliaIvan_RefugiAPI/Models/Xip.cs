@@ -1,7 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 
-namespace CeciliaIvan_RefugiAnimals.Models;
+namespace CeciliaIvan_RefugiAPI.Models;
 
 [Index(nameof(Codi), IsUnique = true)]
 public class Xip
@@ -12,7 +13,7 @@ public class Xip
     public string Codi{ get; set; } ="";
     [Required]
     public DateTime DataImplantacio{ get; set; }
-
+    [JsonIgnore]
     public virtual Animal Animal { get; set; } = null!;
 
     public Xip()

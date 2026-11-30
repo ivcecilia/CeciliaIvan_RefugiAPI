@@ -1,9 +1,10 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Reflection.Metadata;
+using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 
-namespace CeciliaIvan_RefugiAnimals.Models;
+namespace CeciliaIvan_RefugiAPI.Models;
 
 public class Animal
 {
@@ -27,15 +28,21 @@ public class Animal
     public decimal QuotaAdopcio{ get; set; }
     [Required]
     public int XipID{ get; set; }
+    [JsonIgnore]
     public virtual Xip Xip { get; set; } = null!;
     public int? AdoptantID{ get; set; }
+    [JsonIgnore]
     public virtual Adoptant? Adoptant{ get; set; }
+    [JsonIgnore]
     public virtual ICollection<Voluntari> Voluntaris { get; set; }
     public int? MareID { get; set; }
+    [JsonIgnore]
     public virtual Animal? Mare { get; set; }
+    [JsonIgnore]
     public virtual ICollection<Animal> Cries { get; set; }
     [Precision(8, 2)]  
     public decimal DespesaAcumulada { get; set; }
+    [JsonIgnore]
     public virtual ICollection<Visita> Visites { get; set; }
 
     public override string ToString()

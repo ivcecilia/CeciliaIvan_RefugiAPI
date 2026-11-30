@@ -1,7 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 
-namespace CeciliaIvan_RefugiAnimals.Models;
+namespace CeciliaIvan_RefugiAPI.Models;
 
 [Index(nameof(DNI), IsUnique = true)]
 public class Adoptant
@@ -18,7 +19,7 @@ public class Adoptant
     public bool TeJardi{ get; set; }
     [Required]
     public DateTime DataRegistre{ get; set; }
-
+    [JsonIgnore]
     public virtual ICollection<Animal> Animals { get; set; }
 
     public override string ToString()

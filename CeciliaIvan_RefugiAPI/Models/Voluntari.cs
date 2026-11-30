@@ -1,7 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 
-namespace CeciliaIvan_RefugiAnimals.Models;
+namespace CeciliaIvan_RefugiAPI.Models;
 
 [Index(nameof(Nom), IsUnique = true)]
 public class Voluntari
@@ -13,6 +14,7 @@ public class Voluntari
     [Required]
     public Torn Torn { get; set; }
     public int MinutsPasseig { get; set; }
+    [JsonIgnore]
     public virtual ICollection<Animal> Animals { get; set; }
     
     public override string ToString()
