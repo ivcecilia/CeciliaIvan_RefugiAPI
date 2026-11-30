@@ -3,8 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CeciliaIvan_RefugiAPI.Controllers;
 [ApiController]
-[Route("api/Animals")]
-
+[Route("api/animals")]
 public class AnimalController : ControllerBase
 {
     private readonly AnimalService _animalService;

@@ -1,16 +1,34 @@
 ﻿using System.Runtime.InteropServices.JavaScript;
 using CeciliaIvan_RefugiAPI.Data;
 using CeciliaIvan_RefugiAPI.Models;
+using Microsoft.AspNetCore.Mvc;
 
 namespace CeciliaIvan_RefugiAPI.Services;
 
 public class AdoptantService
 {
-    private RefugiContext _context;
+    private readonly RefugiContext _context;
 
     public AdoptantService(RefugiContext context)
     {
         _context = context;
+    }
+    public async Task<IActionResult> GetAnimalsDelsAdoptants(string dni)
+    {
+        Adoptant? p = await _context.Adoptants.FindAsync(dni);
+        if (p == null)
+        {
+            return new NotFoundObjectResult($"No existeix el adoptant amb dni {dni}");  // 404
+        }
+
+        if (p.Animals.Count <= 0)
+        {
+            return new NotFoundObjectResult($"L'adoptant {dni} no te animals");  // 404
+
+        }
+        List<Animal> lista = p.Animals.ToList();
+        return new OkObjectResult(lista);  // 200 + JSON
+        
     }
     
     public List<Adoptant> GetTots()
