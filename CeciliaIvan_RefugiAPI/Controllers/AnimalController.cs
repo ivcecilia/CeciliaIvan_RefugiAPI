@@ -1,4 +1,5 @@
-﻿using CeciliaIvan_RefugiAPI.Services;
+﻿using CeciliaIvan_RefugiAPI.DTOs;
+using CeciliaIvan_RefugiAPI.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CeciliaIvan_RefugiAPI.Controllers;
@@ -18,7 +19,7 @@ public class AnimalController : ControllerBase
     {
         return await _animalService.GetTots();
     }
-    [HttpGet("{id}")]                                   // GET /api/professors/3
+    [HttpGet("{id}")]  
     public async Task<IActionResult> GetAnimal(int id)
     {
         return await _animalService.GetAnimal(id);
@@ -35,5 +36,17 @@ public class AnimalController : ControllerBase
     {
         return await _animalService.CercaPerXip(text);
     }
+    [HttpPost]                                  
+    public async Task<IActionResult> CrearAnimal(AnimalDTO dto)
+    {
+        return await _animalService.CrearAnimal(dto);
+    }
+    [HttpDelete("{id}")]   
+    public async Task<IActionResult> EsborrarAnimals(int id)
+    {
+        return await _animalService.EsborrarAnimal(id);
+    }
+
+
 
 }

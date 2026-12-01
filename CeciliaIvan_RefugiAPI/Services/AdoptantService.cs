@@ -2,6 +2,7 @@
 using CeciliaIvan_RefugiAPI.Data;
 using CeciliaIvan_RefugiAPI.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace CeciliaIvan_RefugiAPI.Services;
 
@@ -12,6 +13,14 @@ public class AdoptantService
     public AdoptantService(RefugiContext context)
     {
         _context = context;
+    }
+    public async Task<IActionResult> GetTots()
+    {
+        List<Adoptant> llista = _context.Adoptants
+            .OrderBy(a => a.AdoptantID)
+            .ToList();
+        return new OkObjectResult(llista);
+        
     }
     public async Task<IActionResult> GetAnimalsDelsAdoptants(string dni)
     {
@@ -30,16 +39,52 @@ public class AdoptantService
         return new OkObjectResult(lista);  // 200 + JSON
         
     }
-    
-    public List<Adoptant> GetTots()
+    public async Task<IActionResult> Adoptar(string dni, string codiXip)
     {
-        List<Adoptant> llista = _context.Adoptants
-            .OrderBy(a => a.AdoptantID)
-            .ToList();
-        return llista;
-    }
+        Adoptant? adop = await _context.Adoptants.FirstOrDefaultAsync(a => a.DNI == dni);
+        Animal? ani = await _context.Animals.FirstOrDefaultAsync(a => a.Xip.Codi == codiXip);
+        if (adop == null)
+        {
+            return new NotFoundObjectResult("el adoptant no existeix");  // 404
 
-    public bool Adoptar(string DNI, string codiXip)
+        }
+        
+        if (ani == null )
+        {
+            return new NotFoundObjectResult("El animal no existeix");  // 404
+        }
+
+        
+
+        if (ani.EstaAdoptat)
+        {
+            return new ConflictObjectResult($"{ani.Nom} ja esta adoptat");  // 409
+        }
+
+        if (ani.Especie == Especie.GOS && !adop.TeJardi)
+        {
+            return new NotFoundObjectResult($"L'adoptant no te jardi i l'animal es un gos");     // 400
+        }
+
+        if (adop.Animals.Count >= 3)
+        {
+            return new ConflictObjectResult($"L'adoptant ja te el maxim d'adopcions");  // 409
+
+        }
+        ani.EstaAdoptat = true;
+        ani.DataAdopcio = DateTime.Now;
+        if(ani.Voluntaris.Count>0)
+        {
+            ani.Voluntaris.Clear();
+        }
+        adop.Animals.Add(ani);
+        
+        await _context.SaveChangesAsync();
+        return new OkObjectResult($"{adop.Nom} ha adoptat a {ani.Nom}");  // 200
+    }
+    //--------------------------------------------------------------------------
+    
+    public bool AdoptarAntic(string DNI, string codiXip)
     {
         Adoptant? a = _context.Adoptants.FirstOrDefault(a=>a.DNI==DNI);
         if(a== null) { Console.WriteLine("No existeix el adoptant"); return false; }

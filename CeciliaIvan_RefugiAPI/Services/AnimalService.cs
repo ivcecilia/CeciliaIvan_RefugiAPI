@@ -1,7 +1,9 @@
 ﻿
 using CeciliaIvan_RefugiAPI.Data;
+using CeciliaIvan_RefugiAPI.DTOs;
 using CeciliaIvan_RefugiAPI.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace CeciliaIvan_RefugiAPI.Services;
 
@@ -60,7 +62,50 @@ public class AnimalService
         }
         return new OkObjectResult(animal);
     }
-    //Ej1.3
+    public async Task<IActionResult> CrearAnimal(AnimalDTO dto)
+    {
+        // si el DTO no compleix les anotacions, el controller ja retorna 400 sol
+        if (await _context.Animals.AnyAsync(p => p.Xip.Codi == dto.CodiXip))
+        {
+            return new ConflictObjectResult($"Ja hi ha un animal amb codi {dto.CodiXip}");  // 409
+        }
+        if (!Enum.TryParse(dto.Especie, true, out Especie especie) || !Enum.IsDefined(especie))
+        {
+            return new BadRequestObjectResult($"L'espècie {dto.Especie} no existeix");    // 400
+        }
+        Animal nou = new Animal
+        {
+            Nom = dto.Nom,
+            Especie = especie,
+            EsFemella = dto.EsFemella,
+            DataNaixement = dto.DataNaixement,
+            Pes = dto.Pes,
+            Xip = new Xip{Codi = dto.CodiXip}
+            
+        };
+        _context.Animals.Add(nou);
+        await _context.SaveChangesAsync();
+        return new ObjectResult(nou) { StatusCode = 201 };                        // 201
+    }
+    
+    public async Task<IActionResult> EsborrarAnimal(int id)
+    {
+        Animal? c = await _context.Animals.FindAsync(id);
+        if (c == null)
+        {
+            return new NotFoundObjectResult($"No existeix cap animal amb l'id {id}");  // 404
+        }
+        if (c.EstaAdoptat||c.Cries.Count>0)
+        {
+            return new ConflictObjectResult("El animal esta adoptat o te fills");  // 409
+        }
+        _context.Animals.Remove(c);
+        await _context.SaveChangesAsync();             // sense això retorna 204 però no esborra
+        return new NoContentResult();                  // 204, sense body
+    }
+ 
+
+    //----------------------------------------------------------------------------------------------
     public List<Animal> CercaPerNom(string text)
     {
         if (string.IsNullOrWhiteSpace(text)) return new List<Animal>();
