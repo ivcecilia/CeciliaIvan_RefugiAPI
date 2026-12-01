@@ -103,7 +103,34 @@ public class AnimalService
         await _context.SaveChangesAsync();             // sense això retorna 204 però no esborra
         return new NoContentResult();                  // 204, sense body
     }
- 
+    public async Task<IActionResult> CanviarDades(int id, string? nom, double? pes)
+    {
+        Animal? a = await _context.Animals.FirstOrDefaultAsync(a => a.AnimalID == id);
+
+        if (a == null )
+        {
+            return new NotFoundObjectResult("El animal no existeix");  // 404
+        }
+        
+        if (nom==null&&pes==null)
+        {
+            return new NotFoundObjectResult("No hi ha dades");  // 404
+        }
+
+        if (nom != null)
+        {
+            a.Nom = nom;
+        }
+
+        if (pes != null)
+        {
+            a.Pes = (double)pes;
+        }
+        
+        
+        await _context.SaveChangesAsync();
+        return new OkObjectResult("S'han cambiat les dades");  // 200
+    }
 
     //----------------------------------------------------------------------------------------------
     public List<Animal> CercaPerNom(string text)

@@ -1,4 +1,5 @@
-﻿using CeciliaIvan_RefugiAPI.DTOs;
+﻿using System.ComponentModel.DataAnnotations;
+using CeciliaIvan_RefugiAPI.DTOs;
 using CeciliaIvan_RefugiAPI.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -46,7 +47,11 @@ public class AnimalController : ControllerBase
     {
         return await _animalService.EsborrarAnimal(id);
     }
-
+    [HttpPut("/api/animals/{id}")]  
+    public async Task<IActionResult> CanviarDades(int id,[FromQuery] string? nom, [FromQuery, Range(0.1,100)] double? pes)
+    {
+        return await _animalService.CanviarDades(id,nom,pes);
+    }
 
 
 }
